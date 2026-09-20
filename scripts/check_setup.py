@@ -22,7 +22,7 @@ def main() -> int:
     print(f"Python: {sys.version.split()[0]}")
     print(f"Interpreter: {sys.executable}")
     if sys.prefix == sys.base_prefix:
-        print("FIX: Activate .venv in this terminal first (see README step 2).")
+        print("FIX: Activate .venv in this terminal first (docs/00-setup.md, step 1).")
         problems += 1
     else:
         print("OK: A virtual environment is active.")
@@ -50,7 +50,7 @@ def main() -> int:
         return 1
 
     if not (ROOT / ".env").is_file():
-        print("FIX: Copy .env.example to .env, then edit it (README step 4).")
+        print("FIX: Copy .env.example to .env, then edit it (docs/00-setup.md, step 2).")
         problems += 1
     load_dotenv(ROOT / ".env", override=False)
     model = os.getenv("MODEL", "openai/gpt-5.4-mini").strip()

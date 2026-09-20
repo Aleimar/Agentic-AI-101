@@ -1,32 +1,22 @@
-# 05 · Connect Python tools through MCP
+# 5. Give your tools an MCP connection
 
-[← Workshop](../README.md) · Sources: [`server.py`](../mcp_server/server.py), [`mcp_agent/agent.py`](../agents/mcp_agent/agent.py), [`check_mcp.py`](../scripts/check_mcp.py)
+**Build:** expose your calculator to another application. **See:** its inputs and results in MCP Inspector, then use the same server from ADK.
 
-**Model Context Protocol (MCP)** gives applications a common way to discover and call tools. We will expose the same Python functions from Lesson 2 through a separate process, then connect ADK to it.
+Continue with the calculator you edited in [chapter 2](02-google-adk.md): four 15-minute lessons plus three 5-minute breaks = **75 minutes**.
 
-```mermaid
-flowchart LR
-    Agent[ADK agent: host] <-->|model requests| LiteLLM
-    LiteLLM <--> Provider[Selected LLM provider]
-    Agent --> Client[McpToolset: client]
-    Client <-->|MCP over stdio| Server[server.py: child process]
-    Server --> Tools[Existing Python functions]
+```text
+Inspector ── MCP ──► server.py ──► your Python functions
+ADK agent ── MCP ──► server.py ──► the same Python functions
 ```
 
-LiteLLM handles the model connection. MCP handles tool discovery and execution. Our MCP server does not call an LLM.
+**Model Context Protocol (MCP)** lets a client discover and call tools through a shared protocol. Inspector chooses the tool you click. With ADK, the LLM requests a tool and ADK calls it. LiteLLM still handles the model connection.
 
-## 1. Register the existing functions
+## 1. Expose the functions
 
-[`mcp_server/server.py`](../mcp_server/server.py) is a small executable Python program:
+Open [`mcp_server/server.py`](../mcp_server/server.py). Its core is:
 
 ```python
-import sys
-from pathlib import Path
 from mcp.server.fastmcp import FastMCP
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT / "agents"))
-
 from tool_agent.tools import calculate_study_time, get_workshop_info
 
 server = FastMCP("Agentic AI 101 workshop tools", log_level="WARNING")
@@ -37,78 +27,71 @@ if __name__ == "__main__":
     server.run(transport="stdio")
 ```
 
-`Path(__file__)` locates this file, so the imports work regardless of the launching directory. `add_tool()` reads each function's name, docstring, and type hints to describe it to clients. `FastMCP` comes from the existing `mcp` package.
+The file already sets the import path. `add_tool()` turns your functions' names, docstrings, and type hints into tool descriptions and input schemas. Your Chapter 2 edit therefore changes the contract clients discover.
 
-`stdio` means the client and server exchange messages through standard input/output. ADK launches this process automatically; no extra server terminal or port is needed. Debug output must go to `sys.stderr`, because stdout carries protocol messages. [MCP transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+`stdio` carries protocol messages through the child process's input/output. The client starts this server; you do not need to run it separately. Send debug prints to `sys.stderr` so they do not interfere with protocol messages.
 
-## 2. Inspect the tool contract
+## 2. Open MCP Inspector
 
-The server exposes a schema derived from `calculate_study_time(lessons: int, minutes_per_lesson: int)`. The important fields returned by `tools/list` are:
+Inspector is a separate Node application, outside `requirements.txt`. The current release requires **Node 22.19.0+**. Check `node --version` first. This walkthrough follows the [official Inspector guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector); it was not run in this project's prepared environment.
+
+From the repository root, in another terminal:
+
+```bash
+npx @modelcontextprotocol/inspector .venv/bin/python mcp_server/server.py
+```
+
+If Inspector is missing, `npx` asks to download it into the npm cache. That is an additional download; skip this command if you want to use only the existing environment. [npm's npx documentation](https://docs.npmjs.com/cli/v11/commands/npx/)
+
+Open the **URL printed by the terminal**, including its session token. In **Servers**, connect the supplied stdio server. For a manual connection, choose stdio and use the absolute path to `.venv/bin/python` as the command, and the absolute path to `mcp_server/server.py` as its argument.
+
+Open **Tools** to see `get_workshop_info` and `calculate_study_time`. Select the calculator and inspect its schema: two required integers and, after your edit, optional `minutes_per_break` with default `0`. Fill the form and call it:
 
 ```json
 {
-  "name": "calculate_study_time",
-  "inputSchema": {
-    "type": "object",
-    "properties": {
-      "lessons": {"type": "integer"},
-      "minutes_per_lesson": {"type": "integer"}
-    },
-    "required": ["lessons", "minutes_per_lesson"]
-  }
+  "lessons": 4,
+  "minutes_per_lesson": 15,
+  "minutes_per_break": 5
 }
 ```
 
-Descriptions and generated titles are omitted here. The schema describes input types; our Python function also rejects zero and negative values. Another MCP client can discover the same contract without importing our Python code.
+The result should include:
 
-## 3. Call the server without a model
+```json
+{
+  "status": "success",
+  "study_minutes": 60,
+  "break_minutes": 15,
+  "total_minutes": 75,
+  "total_hours": 1.25
+}
+```
 
-From the repository folder with `.venv` active, run:
+Open **Protocol** to follow discovery and the tool request/response; **Console** shows this stdio server's diagnostics. Inspector's [web guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/web) explains these views.
+
+If the break field is missing, finish Chapter 2, then disconnect and reconnect to start a fresh server process. The unchanged starter calculator accepts two arguments and returns **60**.
+
+Now set `lessons` to `0` and call again. Our function returns `status: "error"` with a message. That is application data: the MCP exchange can succeed with `isError: false`. Inspect the result, not just the connection indicator.
+
+**Using only Python?** Run the same discovery and calls with [`scripts/mcp_client.py`](../scripts/mcp_client.py):
 
 ```bash
-python scripts/check_mcp.py
+python scripts/mcp_client.py --break-minutes 5
 ```
 
-The checker starts the server, discovers both tools, verifies a lookup and a calculation, then checks ADK's toolset. It closes its connections automatically and needs no provider key or running Phoenix/ADK server.
+Neither path needs an LLM key. Open the script to follow `initialize()`, `list_tools()`, and `call_tool()`.
 
-Here is its core client flow, with the result checks shortened:
+## 3. Edit a result and watch it change
 
-```python
-from datetime import timedelta
-import json
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+In [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py), find the `"mcp"` entry in `WORKSHOP_TOPICS`. Change its `estimated_minutes` from `20` to `30`.
 
-# Inside check_mcp_client(); PROJECT_ROOT points to the repository.
-parameters = StdioServerParameters(
-    command=sys.executable,
-    args=[str(PROJECT_ROOT / "mcp_server" / "server.py")],
-)
-async with stdio_client(parameters) as (read, write):
-    async with ClientSession(
-        read, write, read_timeout_seconds=timedelta(seconds=20)
-    ) as session:
-        await session.initialize()
-        tools = await session.list_tools()
-        estimate = await session.call_tool(
-            "calculate_study_time", {"lessons": 4, "minutes_per_lesson": 15}
-        )
-        data = json.loads(estimate.content[0].text)
-        assert not estimate.isError and data["total_minutes"] == 60
-```
+Reconnect Inspector, select `get_workshop_info`, and call it with `{"topic": "mcp"}`. Alternatively, rerun the Python client. The result should now contain **`estimated_minutes: 30`**. You changed Python data and observed it through MCP.
 
-`initialize()` negotiates the connection. `list_tools()` returns names and schemas. `call_tool()` sends arguments and receives the function's result in an MCP response. The script chooses the function directly, so no model request is involved.
+## 4. Let ADK use that server
 
-## 4. Give ADK the MCP connection
-
-[`agents/mcp_agent/agent.py`](../agents/mcp_agent/agent.py) imports the connection classes:
+Open [`agents/mcp_agent/agent.py`](../agents/mcp_agent/agent.py). The connection uses the active Python interpreter and an absolute server path:
 
 ```python
-from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
-from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
-from mcp import StdioServerParameters
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
 workshop_tools = McpToolset(
     connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
@@ -121,32 +104,20 @@ workshop_tools = McpToolset(
 )
 ```
 
-`sys.executable` uses the Python interpreter running ADK, including its virtual environment. `parents[2]` finds the repository from the agent's deeper directory. `tool_filter` selects which discovered tools ADK makes available to this agent. [ADK MCP tools](https://adk.dev/tools-custom/mcp-tools/)
+`Agent(..., tools=[workshop_tools])` makes those discovered tools available to the model. Inspector and ADK each launch their own server process; neither connects to the other's child process.
 
-The agent then sets `tools=[workshop_tools]` in its `Agent(...)` constructor. Its model still comes from `create_model()` and its tracing still starts with `setup_tracing()`.
+The tools share code, but each agent has its own instructions. In `mcp_agent/agent.py`, replace the study-time guidance with the same instructions you added to `tool_agent` in chapter 2, including the break-duration guidance.
 
-## 5. Run the complete flow
+Restart ADK after your edit, select **mcp_agent**, and start a new session. Keep Phoenix running as shown in [setup](00-setup.md). Send:
 
-Keep `phoenix serve` and `adk web agents --port 8000` running in their two terminals. With a key configured for your selected provider, open <http://127.0.0.1:8000>, select **mcp_agent**, and send:
+> Use your tools to look up the MCP lesson and calculate 4 lessons at 15 minutes each, with a 5-minute break between lessons.
 
-> Use your tools to tell me what MCP covers and calculate 4 lessons at 15 minutes each.
+In ADK's tool events, find the **30-minute catalog estimate** and **75-minute calculation**. In Phoenix, look for ADK's tool arguments and returned data; this repo does not instrument the separate server's internal Python execution.
 
-The call flows through these steps:
+Restore the catalog estimate to `20` and restart ADK before continuing. Stop Inspector with **Ctrl+C** when finished.
 
-```text
-ADK discovers server tools → sends tool descriptions to the model
-Model requests calculate_study_time({lessons: 4, minutes_per_lesson: 15})
-ADK's MCP client sends tools/call → server runs the Python function
-Server returns {status: "success", ..., total_minutes: 60, total_hours: 1.0}
-ADK sends the result to the model → model writes the reply
-```
+You now have one set of Python tools usable from both Inspector and your agent. Next, give the complete assistant a Python entry point and continue a conversation.
 
-Inspect the tool event in ADK and the trace in Phoenix. To change the behavior, edit the shared functions in [`tools.py`](../agents/tool_agent/tools.py), then restart ADK so its child process reloads them. Both `tool_agent` and `mcp_agent` use that file.
+---
 
-| Symptom | Check |
-| --- | --- |
-| MCP timeout | Run `python scripts/check_mcp.py`; inspect server errors and accidental stdout prints. |
-| MCP passes but chat fails | Check the selected provider's key, model access, and quota. |
-| Function returns an error | Inspect the result data as well as MCP's `isError`; our functions can return `status: "error"`. |
-
-Next: [run the agent from Python →](06-python-runner.md)
+[← Previous: Phoenix](04-phoenix.md) · [Course overview](../README.md) · [Next: run your application →](06-python-runner.md)

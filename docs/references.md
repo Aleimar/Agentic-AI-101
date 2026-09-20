@@ -1,7 +1,5 @@
 # Free reading: the ideas behind the code
 
-[← Agent components](01-agentic-ai.md) · [README](../README.md)
-
 All the material below is free to read. Start with the visual guide, then follow the paper that matches the component you want to understand. You can read the suggested sections without working through every equation.
 
 ## Visual and engineering explanations
@@ -30,3 +28,7 @@ These papers explain particular frameworks and experiments. Use them to understa
 | MCP | [Architecture overview](https://modelcontextprotocol.io/docs/learn/architecture): start with participants, then tool discovery and execution | Compare the client in [`mcp_agent/agent.py`](../agents/mcp_agent/agent.py) with [`mcp_server/server.py`](../mcp_server/server.py). |
 
 Use this repository's setup instructions and existing `requirements.txt` for the workshop. The linked documentation also covers capabilities beyond our examples.
+
+---
+
+[← Previous: your Python application](06-python-runner.md) · [Course overview](../README.md) · [Revisit agent components →](01-agentic-ai.md)

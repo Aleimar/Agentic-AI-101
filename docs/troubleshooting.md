@@ -1,7 +1,5 @@
 # Something did not work. Start here.
 
-[Back to setup](../README.md#start-here-get-it-running)
-
 Read the last few lines in the terminal where the failing server runs. The browser often shows less detail. Do not share API keys or private conversation text when asking for help.
 
 ## Check the basics
@@ -18,8 +16,8 @@ If you are working without a key, use `python scripts/check_setup.py --offline`.
 | --- | --- |
 | `python` or `python3.14` is not found | Select Python before creating a virtual environment. This requirements file was checked on Python 3.14 / macOS. |
 | `adk` or `phoenix` is not found | Activate `.venv` in **that terminal**. Check `python -c "import sys; print(sys.executable)"`; its path should point into `.venv`. |
-| `No module named ...` | Check the interpreter first. If you are a new student who has not installed requirements, follow [setup step 1](../README.md#1-get-the-code-and-activate-python). Do not fix version mismatches by installing random packages. |
-| A dependency has no compatible distribution or fails to build | Check Python version and OS. The supplied file is a pinned environment, including `uvloop`, which does not support native Windows. Use the environment guidance in [setup step 1](../README.md#1-get-the-code-and-activate-python). This exact file has only been verified on Python 3.14 / macOS. |
+| `No module named ...` | Check the interpreter first. If you have not installed requirements, follow [setup step 1](00-setup.md#1-activate-your-environment). |
+| A dependency has no compatible distribution or fails to build | Check Python version and OS using [setup step 1](00-setup.md#1-activate-your-environment). The supplied file includes `uvloop`, which does not support native Windows. |
 | You are running the commands in Windows PowerShell | The supplied requirements cannot be installed unchanged on native Windows. Open your prepared Linux/WSL environment and use its own Python and virtual environment. |
 | `agents` folder not found or the selector is empty | Run `adk web agents --port 8000` from the folder containing this README. |
 | “Address already in use” | Another server may already be running. Stop your previous instance with Ctrl+C, or use its existing browser tab. Do not stop an unrelated process. |
@@ -48,17 +46,23 @@ To continue the chat exercise temporarily without exporting traces, set `ENABLE_
 Run this from the repository root:
 
 ```bash
-python scripts/check_mcp.py
+python scripts/mcp_client.py
 ```
 
 It starts our local server, discovers its tools, and calls them without a model. If this works but chat fails, investigate the model configuration or ADK terminal next.
 
 The MCP child process uses the same Python interpreter as ADK. It does not require its own terminal or port. Do not add ordinary `print()` calls to the server's stdout: that stream carries protocol messages. Use logging to stderr when debugging the server.
 
+If Inspector has no break argument, complete the function edit in chapter 2 and reconnect so it launches a fresh server. If Inspector itself cannot start, check its Node requirement in [chapter 5](05-mcp.md#2-open-mcp-inspector); the Python client uses the existing environment.
+
 ## The optional gateway does not respond
 
 Use the complete instructions in [Lesson 3](03-litellm.md). The gateway runs in its own third terminal. ADK's `LITELLM_API_KEY` must match the gateway password. Set at least one provider key: `OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`. The launcher enables only the corresponding routes.
 
-For example, `MODEL=openai/workshop-gemini` selects the proxy's Gemini route. The `openai/` prefix describes the proxy's request format; the proxy uses `GEMINI_API_KEY` to contact Google.
+The alias in `MODEL` must match `model_name` in `gateway/config.yaml`. If you renamed it in chapter 3, use `MODEL=openai/study-assistant`. The `openai/` prefix describes the proxy's request format; the route's provider settings choose the actual vendor.
 
 To return to direct access, restore your provider model (`openai/gpt-5.4-mini`, `gemini/gemini-3.8-flash`, or `anthropic/claude-sonnet-5`), clear `LITELLM_API_BASE` and `LITELLM_API_KEY`, then restart ADK.
+
+---
+
+[← Setup](00-setup.md) · [Course overview](../README.md)
