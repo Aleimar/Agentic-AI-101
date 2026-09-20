@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Agentic AI 101 workshop architecture</title>
+  <desc id="desc">A developer uses ADK Web. Google ADK coordinates a model through the LiteLLM adapter and executes local Python tools or tools exposed by a local MCP server. ADK exports recorded spans to Phoenix. The optional LiteLLM Proxy adds a gateway between the adapter and the model provider.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#496079"/></marker>
+    <marker id="purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8059b5"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c43}.title{font-size:34px;font-weight:700}.sub{font-size:17px;fill:#496079}.tag{font-size:12px;font-weight:700;letter-spacing:1.6px}.head{font-size:22px;font-weight:700}.body{font-size:16px}.small{font-size:14px;fill:#496079}.line{fill:none;stroke:#496079;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" rx="20" fill="#f5f8fc"/>
+  <rect x="40" y="38" width="7" height="65" rx="3" fill="#157f7c"/>
+  <text x="65" y="66" class="tag" fill="#157f7c">AGENTIC AI 101 · THE BIG PICTURE</text>
+  <text x="65" y="105" class="title">One helper. Four clear responsibilities.</text>
+  <text x="65" y="139" class="sub">Follow the request first. Then follow the tools and the trace.</text>
+  <rect x="40" y="185" width="1120" height="435" rx="18" fill="#fff" stroke="#d9e2ed"/>
+  <text x="65" y="213" class="tag">REQUEST, TOOLS, AND TRACES</text>
+
+  <rect x="65" y="247" width="190" height="118" rx="12" fill="#edf3fa" stroke="#c6d6e7"/>
+  <text x="84" y="278" class="tag">YOU + THE BROWSER</text>
+  <text x="84" y="312" class="head">ADK Web</text>
+  <text x="84" y="341" class="small">localhost:8000</text>
+
+  <rect x="325" y="247" width="245" height="118" rx="12" fill="#e0f4ee" stroke="#91cfc0"/>
+  <text x="345" y="278" class="tag">1 · ORCHESTRATION</text>
+  <text x="345" y="312" class="head">Google ADK</text>
+  <text x="345" y="341" class="body">Agent + instructions + tools</text>
+
+  <rect x="640" y="247" width="210" height="118" rx="12" fill="#e8eefc" stroke="#b7c8ef"/>
+  <text x="660" y="278" class="tag">2 · MODEL ACCESS</text>
+  <text x="660" y="312" class="head">LiteLLM adapter</text>
+  <text x="660" y="341" class="small">Inside our Python app</text>
+
+  <rect x="920" y="247" width="210" height="118" rx="12" fill="#fff1dc" stroke="#e8ca94"/>
+  <text x="940" y="278" class="tag">REMOTE PROVIDER API</text>
+  <text x="940" y="312" class="head">Your chosen LLM</text>
+  <text x="940" y="341" class="small">OpenAI · Gemini · Claude</text>
+
+  <path class="line" d="M255 306H323"/><path class="line" d="M570 306H638"/><path class="line" d="M850 306H918"/>
+  <text x="581" y="292" class="small">calls</text>
+
+  <rect x="65" y="465" width="255" height="115" rx="12" fill="#f1eafb" stroke="#cdb7e7"/>
+  <text x="85" y="495" class="tag">4 · OBSERVE</text>
+  <text x="85" y="528" class="head">Arize Phoenix</text>
+  <text x="85" y="557" class="small">Recorded spans · localhost:6006</text>
+
+  <rect x="370" y="465" width="280" height="115" rx="12" fill="#e0f4ee" stroke="#91cfc0"/>
+  <text x="390" y="495" class="tag">3 · EXECUTE TOOLS</text>
+  <text x="390" y="528" class="head">Python functions</text>
+  <text x="390" y="557" class="small">Topic lookup + study-time calculator</text>
+
+  <rect x="735" y="465" width="395" height="115" rx="12" fill="#e5f3f5" stroke="#a4cbd3"/>
+  <text x="755" y="495" class="tag">3 · EXECUTE TOOLS THROUGH MCP</text>
+  <text x="755" y="528" class="head">ADK client → local MCP server</text>
+  <text x="755" y="557" class="small">The same Python tools · separate child process</text>
+
+  <path d="M370 365V414H190V463" fill="none" stroke="#8059b5" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#purple)"/>
+  <text x="99" y="402" class="small">exports traces</text>
+  <path class="line" d="M448 365V463"/>
+  <text x="463" y="423" class="small">tool_agent</text>
+  <path class="line" d="M530 365V397H930V463"/>
+  <text x="685" y="424" class="small">mcp_agent · stdio connection</text>
+
+  <text x="60" y="659" class="tag">OPTIONAL GATEWAY LAB</text>
+  <text x="60" y="690" class="body">ADK → LiteLLM adapter → LiteLLM Proxy (:4000) → provider API</text>
+  <text x="758" y="672" class="small">Arrows show request / export direction.</text>
+  <text x="758" y="695" class="small">Model replies and tool results return to ADK.</text>
+</svg>

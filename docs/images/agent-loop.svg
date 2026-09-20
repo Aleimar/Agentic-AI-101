@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-labelledby="title desc">
+  <title id="title">The agent loop, one step at a time</title>
+  <desc id="desc">A user request goes to the model. The model requests a tool, ADK executes the Python function, and its result goes back to the model. The model may request another tool or return an answer. A request can also be answered without a tool.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#496079"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c43}.tag{font-size:12px;font-weight:700;letter-spacing:1.5px}.head{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#496079}.line{fill:none;stroke:#496079;stroke-width:2;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="550" rx="20" fill="#f5f8fc"/>
+  <text x="50" y="50" class="tag">AGENTIC AI 101 · THE AGENT LOOP</text>
+  <text x="50" y="92" font-size="34" font-weight="700">The model chooses. Your code executes.</text>
+  <text x="50" y="128" class="body">“How long will 4 lessons take if each one is 15 minutes?”</text>
+
+  <rect x="50" y="191" width="265" height="134" rx="14" fill="#e8eefc" stroke="#b7c8ef"/>
+  <text x="70" y="222" class="tag">1 · MODEL DECISION</text>
+  <text x="70" y="257" class="head">Request a tool</text>
+  <text x="70" y="286" class="small">calculate_study_time</text>
+  <text x="70" y="309" class="small">lessons: 4 · minutes_per_lesson: 15</text>
+
+  <rect x="385" y="191" width="245" height="134" rx="14" fill="#e0f4ee" stroke="#91cfc0"/>
+  <text x="405" y="222" class="tag">2 · ADK + PYTHON</text>
+  <text x="405" y="257" class="head">Run the function</text>
+  <text x="405" y="292" class="body">4 × 15 = 60</text>
+
+  <rect x="700" y="191" width="220" height="134" rx="14" fill="#fff1dc" stroke="#e8ca94"/>
+  <text x="720" y="222" class="tag">3 · TOOL RESULT</text>
+  <text x="720" y="257" class="head">Return the data</text>
+  <text x="720" y="292" class="body">total_minutes: 60</text>
+
+  <path class="line" d="M315 258H383"/><path class="line" d="M630 258H698"/>
+  <path class="line" d="M810 325V374H183V327"/>
+  <rect x="365" y="356" width="275" height="34" rx="8" fill="#f5f8fc"/>
+  <text x="382" y="379" class="small">The result becomes model context.</text>
+
+  <rect x="50" y="433" width="1100" height="77" rx="12" fill="#fff" stroke="#d9e2ed"/>
+  <text x="70" y="464" class="tag">4 · NEXT DECISION</text>
+  <text x="70" y="491" class="body">The model can request another tool, ask a follow-up, or answer: “That will take 60 minutes.”</text>
+  <text x="965" y="229" class="tag">REMEMBER</text>
+  <text x="965" y="260" class="small">Some messages</text>
+  <text x="965" y="284" class="small">need no tools.</text>
+  <text x="965" y="319" class="small">Tool order and</text>
+  <text x="965" y="343" class="small">wording can vary.</text>
+</svg>
