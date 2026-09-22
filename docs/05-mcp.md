@@ -1,4 +1,4 @@
-# 5. Give your tools an MCP connection
+# 🔌 5. Give your tools an MCP connection
 
 **Build:** expose your calculator to another application. **See:** its inputs and results in MCP Inspector, then use the same server from ADK.
 
@@ -11,7 +11,7 @@ ADK agent ── MCP ──► server.py ──► the same Python functions
 
 **Model Context Protocol (MCP)** lets a client discover and call tools through a shared protocol. Inspector chooses the tool you click. With ADK, the LLM requests a tool and ADK calls it. LiteLLM still handles the model connection.
 
-## 1. Expose the functions
+## 🛠️ 1. Expose the functions
 
 Open [`mcp_server/server.py`](../mcp_server/server.py). Its core is:
 
@@ -81,13 +81,13 @@ python scripts/mcp_client.py --break-minutes 5
 
 Neither path needs an LLM key. Open the script to follow `initialize()`, `list_tools()`, and `call_tool()`.
 
-## 3. Edit a result and watch it change
+## ✏️ 3. Edit a result and watch it change
 
 In [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py), find the `"mcp"` entry in `WORKSHOP_TOPICS`. Change its `estimated_minutes` from `20` to `30`.
 
 Reconnect Inspector, select `get_workshop_info`, and call it with `{"topic": "mcp"}`. Alternatively, rerun the Python client. The result should now contain **`estimated_minutes: 30`**. You changed Python data and observed it through MCP.
 
-## 4. Let ADK use that server
+## 🔌 4. Let ADK use that server
 
 Open [`agents/mcp_agent/agent.py`](../agents/mcp_agent/agent.py). The connection uses the active Python interpreter and an absolute server path:
 

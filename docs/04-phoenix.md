@@ -1,10 +1,10 @@
-# 4. See your code run in Phoenix
+# 🔎 4. See your code run in Phoenix
 
 Your assistant now calculates **75 minutes**, including breaks. Use a trace to check which arguments reached Python, what it returned, and where the request spent its time. Then deliberately slow your function and find the delay.
 
 A **trace** follows one request. Its **spans** record individual steps, such as a model call or a tool execution.
 
-## Find your calculator call
+## 🔎 Find your calculator call
 
 Keep the two terminals from [setup](00-setup.md) running: `phoenix serve` and `adk web agents --port 8000`. In `.env`, check:
 
@@ -39,7 +39,7 @@ gcp.vertex.agent.tool_response =
 
 Compare **arguments → returned data → final answer**. Wrong arguments point to the model's tool selection; correct arguments with a wrong total point to your function. Correct tool data with a wrong answer points to the final response.
 
-## Make a slow tool, then find it
+## ✏️ Make a slow tool, then find it
 
 In [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py), add these two indented lines **inside `calculate_study_time`, immediately after its docstring**, before validation:
 
@@ -55,7 +55,7 @@ In [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py), add these two 
 
 You have traced a performance problem directly to the code you edited. Compare the **tool span**, since model latency can change between requests.
 
-## What else can you inspect?
+## ⏱️ What else can you inspect?
 
 | Look for | What it tells you |
 | --- | --- |
@@ -66,7 +66,7 @@ You have traced a performance problem directly to the code you edited. Compare t
 | Error details | Exceptions or reported failures. Also read the response body: a validation message or incorrect result needs attention even without a red error badge. |
 | Usage attributes, when present | Token counts reported through the integration. Token and cost panels may be empty. |
 
-## Where tracing connects to our code
+## 🔌 Where tracing connects to our code
 
 Every agent already calls this before constructing its `Agent`:
 

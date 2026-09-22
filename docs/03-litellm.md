@@ -1,4 +1,4 @@
-# 3. Change the model, keep your tools
+# 🔀 3. Change the model, keep your tools
 
 **Goal:** run your edited calculator through a provider of your choice, then a shared LiteLLM gateway.
 
@@ -27,7 +27,7 @@ Compare the tool arguments and final wording. LiteLLM translates provider interf
 
 Model references: [OpenAI](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [Gemini](https://ai.google.dev/gemini-api/docs/models), [Claude](https://platform.claude.com/docs/en/models/overview). Each provider needs its own API access and quota.
 
-## 2. Find the connection in Python
+## 🔎 2. Find the connection in Python
 
 Open [`agents/workshop_runtime.py`](../agents/workshop_runtime.py). All three agents use its `create_model()` function. These are its two return paths:
 
@@ -41,7 +41,7 @@ return LiteLlm(model=model, api_base=api_base, api_key=api_key)
 
 The helper loads `.env`, reads `MODEL`, and chooses the gateway path when `LITELLM_API_BASE` is set. Your agent definition and tools do not need a provider-specific rewrite.
 
-## 3. Put LiteLLM Proxy between ADK and the provider
+## 🔌 3. Put LiteLLM Proxy between ADK and the provider
 
 ```mermaid
 flowchart LR
@@ -83,7 +83,7 @@ python scripts/start_gateway.py
 
 Restart ADK. Send the same 75-minute request. Watch the gateway terminal receive the model request and ADK display the tool result.
 
-## 4. Give your route a new name
+## ✏️ 4. Give your route a new name
 
 In `gateway/config.yaml`, rename only the `model_name` of your active route to `study-assistant`. Keep its provider settings. Then update `.env`:
 

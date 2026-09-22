@@ -1,42 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-labelledby="title desc">
-  <title id="title">The agent loop, one step at a time</title>
-  <desc id="desc">A user request goes to the model. The model requests a tool, ADK executes the Python function, and its result goes back to the model. The model may request another tool or return an answer. A request can also be answered without a tool.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Follow the agent loop: choose, execute, observe</title>
+  <desc id="desc">A user asks for four lessons at fifteen minutes each. The LLM requests calculate_study_time, ADK runs the Python function, and the result is sixty minutes. The result feeds the next model request. The model can then answer, ask for input, or request another tool. Some requests need no tools.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#496079"/></marker>
-    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172c43}.tag{font-size:12px;font-weight:700;letter-spacing:1.5px}.head{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#496079}.line{fill:none;stroke:#496079;stroke-width:2;marker-end:url(#arrow)}</style>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#172c43" opacity=".075"/></pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#172c43"/></marker>
+    <marker id="loop-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#7057d9"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172c43}
+      .tag{font-size:12px;font-weight:700;letter-spacing:1.5px}
+      .head{font-size:25px;font-weight:700}
+      .body{font-size:18px}
+      .small{font-size:15px;fill:#43586a}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:16px}
+      .line{fill:none;stroke:#172c43;stroke-width:2.5;marker-end:url(#arrow)}
+      .icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    </style>
   </defs>
-  <rect width="1200" height="550" rx="20" fill="#f5f8fc"/>
-  <text x="50" y="50" class="tag">AGENTIC AI 101 · THE AGENT LOOP</text>
-  <text x="50" y="92" font-size="34" font-weight="700">The model chooses. Your code executes.</text>
-  <text x="50" y="128" class="body">“How long will 4 lessons take if each one is 15 minutes?”</text>
+  <rect width="1200" height="650" rx="24" fill="#fffaf2"/>
+  <rect width="1200" height="650" rx="24" fill="url(#dots)"/>
+  <rect x="40" y="27" width="254" height="29" rx="14" fill="#172c43"/>
+  <text x="56" y="46" class="tag" style="fill:#fff">AGENTIC AI 101 / THE LOOP</text>
+  <text x="40" y="104" font-size="38" font-weight="700">From a question to a result.</text>
+  <text x="40" y="137" class="body">The model chooses the action. Your Python code does the work.</text>
 
-  <rect x="50" y="191" width="265" height="134" rx="14" fill="#e8eefc" stroke="#b7c8ef"/>
-  <text x="70" y="222" class="tag">1 · MODEL DECISION</text>
-  <text x="70" y="257" class="head">Request a tool</text>
-  <text x="70" y="286" class="small">calculate_study_time</text>
-  <text x="70" y="309" class="small">lessons: 4 · minutes_per_lesson: 15</text>
+  <rect x="40" y="170" width="1120" height="66" rx="16" fill="#fff" stroke="#dcdedb"/>
+  <rect x="57" y="187" width="77" height="30" rx="9" fill="#fff0d4"/>
+  <text x="73" y="207" class="tag">YOU</text>
+  <text x="154" y="211" font-size="21">“How long will 4 lessons take if each one is 15 minutes?”</text>
 
-  <rect x="385" y="191" width="245" height="134" rx="14" fill="#e0f4ee" stroke="#91cfc0"/>
-  <text x="405" y="222" class="tag">2 · ADK + PYTHON</text>
-  <text x="405" y="257" class="head">Run the function</text>
-  <text x="405" y="292" class="body">4 × 15 = 60</text>
+  <rect x="40" y="278" width="290" height="185" rx="19" fill="#f0ebff" stroke="#b9a8ed"/>
+  <rect x="57" y="296" width="35" height="35" rx="10" fill="#7057d9"/>
+  <path d="M68 306L63 313L68 320M81 306L86 313L81 320M77 304L72 322" class="icon" style="color:#fff"/>
+  <text x="105" y="319" class="tag">01 / LLM</text>
+  <text x="60" y="366" class="head">Choose a tool</text>
+  <text x="60" y="400" class="mono">calculate_study_time</text>
+  <text x="60" y="432" class="small">lessons: 4 · minutes_per_lesson: 15</text>
 
-  <rect x="700" y="191" width="220" height="134" rx="14" fill="#fff1dc" stroke="#e8ca94"/>
-  <text x="720" y="222" class="tag">3 · TOOL RESULT</text>
-  <text x="720" y="257" class="head">Return the data</text>
-  <text x="720" y="292" class="body">total_minutes: 60</text>
+  <path class="line" d="M330 365H447"/>
+  <text x="350" y="348" class="small">request</text>
+  <circle cx="389" cy="365" r="5" fill="#7057d9"/>
 
-  <path class="line" d="M315 258H383"/><path class="line" d="M630 258H698"/>
-  <path class="line" d="M810 325V374H183V327"/>
-  <rect x="365" y="356" width="275" height="34" rx="8" fill="#f5f8fc"/>
-  <text x="382" y="379" class="small">The result becomes model context.</text>
+  <rect x="450" y="278" width="290" height="185" rx="19" fill="#e2f3ef" stroke="#91cbbf"/>
+  <rect x="467" y="296" width="35" height="35" rx="10" fill="#087f8c"/>
+  <path d="M476 306L482 312L476 318M485 320H494" class="icon" style="color:#fff"/>
+  <text x="515" y="319" class="tag">02 / ADK + PYTHON</text>
+  <text x="470" y="366" class="head">Run your code</text>
+  <text x="470" y="416" font-size="37" font-weight="700">4 × 15 = 60</text>
+  <text x="470" y="444" class="small">The function owns the calculation.</text>
 
-  <rect x="50" y="433" width="1100" height="77" rx="12" fill="#fff" stroke="#d9e2ed"/>
-  <text x="70" y="464" class="tag">4 · NEXT DECISION</text>
-  <text x="70" y="491" class="body">The model can request another tool, ask a follow-up, or answer: “That will take 60 minutes.”</text>
-  <text x="965" y="229" class="tag">REMEMBER</text>
-  <text x="965" y="260" class="small">Some messages</text>
-  <text x="965" y="284" class="small">need no tools.</text>
-  <text x="965" y="319" class="small">Tool order and</text>
-  <text x="965" y="343" class="small">wording can vary.</text>
+  <path class="line" d="M740 365H857"/>
+  <text x="767" y="348" class="small">result</text>
+  <circle cx="799" cy="365" r="5" fill="#087f8c"/>
+
+  <rect x="860" y="278" width="300" height="185" rx="19" fill="#fff0d4" stroke="#e4c781"/>
+  <rect x="877" y="296" width="35" height="35" rx="10" fill="#efb84a"/>
+  <path d="M886 308L892 315L903 303M884 322H904" class="icon" style="color:#172c43"/>
+  <text x="925" y="319" class="tag">03 / OBSERVATION</text>
+  <text x="880" y="366" class="head">Use the result</text>
+  <text x="880" y="405" class="mono">total_minutes: 60</text>
+  <text x="880" y="436" class="small">Returned data guides the next step.</text>
+
+  <path d="M1010 463V511H185V466" fill="none" stroke="#7057d9" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#loop-arrow)"/>
+  <rect x="408" y="495" width="385" height="32" rx="16" fill="#fffaf2"/>
+  <text x="431" y="516" class="small" style="fill:#6146c3">The result becomes context for the next model call.</text>
+
+  <rect x="40" y="552" width="1120" height="70" rx="16" fill="#172c43"/>
+  <circle cx="73" cy="587" r="14" fill="#ee7759"/>
+  <path d="M67 587H79M75 582L80 587L75 592" class="icon" style="color:#172c43"/>
+  <text x="100" y="580" class="tag" style="fill:#fff">NEXT MOVE</text>
+  <text x="100" y="604" class="body" style="fill:#fff">Answer, ask for input, or use another tool.</text>
+  <text x="794" y="591" class="small" style="fill:#d5e2ed">Some requests need no tools at all.</text>
 </svg>

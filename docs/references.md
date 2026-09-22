@@ -1,14 +1,14 @@
-# Free reading: the ideas behind the code
+# 📚 Free reading: the ideas behind the code
 
 All the material below is free to read. Start with the visual guide, then follow the paper that matches the component you want to understand. You can read the suggested sections without working through every equation.
 
-## Visual and engineering explanations
+## 🗺️ Visual and engineering explanations
 
 **[A Visual Guide to LLM Agents — Maarten Grootendorst (2025)](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-llm-agents)** introduces the relationship between an LLM, memory, tools, and planning through illustrations. Start with the opening architecture and memory sections. This is an educational article, useful before the academic papers below.
 
 **[Building effective agents — Anthropic (2024)](https://www.anthropic.com/engineering/building-effective-agents)** explains when to use fixed workflows and when to let a model choose the next action. Start with “What are agents?” and “Building block: The augmented LLM.” This is an engineering article based on implementation experience.
 
-## Three academic foundations
+## 📄 Three academic foundations
 
 **[Cognitive Architectures for Language Agents — Sumers et al., TMLR 2024](https://arxiv.org/html/2309.02427v3)** provides a framework for connecting memory, actions, and decision making. Start with Figure 4, §4.1 on memory, and §4.6 on decision making. The original preprint appeared in 2023.
 
@@ -18,7 +18,7 @@ All the material below is free to read. Start with the visual guide, then follow
 
 These papers explain particular frameworks and experiments. Use them to understand design choices, and read their results in the context of the tasks they studied.
 
-## Official documentation beside the source code
+## 🔗 Official documentation beside the source code
 
 | Technology | Where to start | Connect it to this repository |
 | --- | --- | --- |

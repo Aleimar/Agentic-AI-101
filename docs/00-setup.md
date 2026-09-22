@@ -1,4 +1,4 @@
-# 0. Get your first response
+# 🚀 0. Get your first response
 
 **Goal:** run the starter agent, then watch it call a Python calculator.
 
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 
 Use the supplied requirements. The pinned `uvloop` package [does not support native Windows](https://github.com/MagicStack/uvloop/blob/master/setup.py); Windows learners need Python and the environment inside Linux/WSL. This exact requirements file has not been verified on Linux/WSL.
 
-## 2. Connect one model
+## 🔑 2. Connect one model
 
 Copy the template **once**. If `.env` exists, edit it instead.
 
@@ -55,7 +55,7 @@ python scripts/check_setup.py
 
 Fix any `FIX` lines. This checks configuration and installed packages; it does not contact your provider. Without a key, use `--offline` and try the direct Python calls in chapter 2.
 
-## 3. Open two terminals
+## 🖥️ 3. Open two terminals
 
 Activate the same environment in **both terminals**, from the repository root.
 
@@ -77,7 +77,7 @@ adk web agents --port 8000
 
 Open <http://localhost:8000>. Leave both terminals running.
 
-## 4. Send a message, then run a tool
+## ▶️ 4. Send a message, then run a tool
 
 Select **hello_agent**, start a session, and send:
 

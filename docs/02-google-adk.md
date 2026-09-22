@@ -1,8 +1,8 @@
-# 2. Give your agent a useful tool
+# 🛠️ 2. Give your agent a useful tool
 
 Edit the workshop assistant so it can include breaks in a study plan, then watch ADK call your updated Python function.
 
-## Start with the working agent
+## 🧩 Start with the working agent
 
 This repository gives you working code to change. Complete [setup](00-setup.md), keep Phoenix and ADK Web running, and run commands from the repository root with your virtual environment active.
 
@@ -28,7 +28,7 @@ Answer using exactly three short numbered points.
 
 Restart ADK Web, select `hello_agent`, start a new session, and ask `What is an AI agent?` Compare the response with the earlier version. Instructions influence the model's output; they do not change its weights or guarantee every response format.
 
-## Run the calculator before changing it
+## ▶️ Run the calculator before changing it
 
 Select `tool_agent` and send:
 
@@ -38,7 +38,7 @@ Use calculate_study_time for 4 lessons at 15 minutes each.
 
 Open the tool call and response in ADK Web. The arguments should contain `lessons: 4` and `minutes_per_lesson: 15`; the result should contain `total_minutes: 60`. These events show that your code ran.
 
-## Edit the calculator to include breaks
+## ✏️ Edit the calculator to include breaks
 
 Open [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py). **Replace the existing `calculate_study_time` function** with this version. Leave `get_workshop_info` unchanged.
 
@@ -102,7 +102,7 @@ python -c 'from agents.tool_agent.tools import calculate_study_time; print(calcu
 
 Try changing the call to `(1, 15, 5)` and then `(4, 15, -5)`. One lesson returns 15 minutes with no break; a negative break returns an error. These rules belong to your function.
 
-## Connect the change to the agent
+## 🔌 Connect the change to the agent
 
 In [`agents/tool_agent/agent.py`](../agents/tool_agent/agent.py), replace only the study-time guidance inside the existing `instruction` string with:
 

@@ -1,10 +1,10 @@
-# 6. Run the complete agent from Python
+# 🏁 6. Run the complete agent from Python
 
 **Goal:** call your MCP agent from Python, continue a conversation, and inspect its events and traces.
 
 Keep Phoenix running. Keep the gateway running if your `.env` uses it. ADK Web can be stopped; this script runs ADK directly. Use the calculator you edited in chapter 2.
 
-## 1. Send two messages to one session
+## ▶️ 1. Send two messages to one session
 
 From the repository root:
 
@@ -23,7 +23,7 @@ CALL calculate_study_time: {"lessons": 4, "minutes_per_lesson": 15, "minutes_per
 
 Order and wording can vary. The MCP result wraps the function's JSON in a `content` text block: find `total_minutes: 75` there. The answer should use that result. Open Phoenix to see the corresponding execution traces.
 
-## 2. Follow the session in code
+## 🔎 2. Follow the session in code
 
 Open [`scripts/run_agent.py`](../scripts/run_agent.py). This block creates the runtime and one conversation:
 
@@ -51,7 +51,7 @@ ADK executes the tools and includes relevant conversation history in later model
 
 The in-memory session ends with the script. Repeat the second prompt as a new command: the agent no longer has that earlier lesson count. This is conversation context, not model training or automatic cross-session memory. [ADK sessions](https://adk.dev/sessions/)
 
-## 3. Make the event stream yours
+## ✏️ 3. Make the event stream yours
 
 Inside the existing `async for event` loop, add this line **before** the `if event.error_code:` check:
 
@@ -68,7 +68,7 @@ Run the two-message command again. You now see which events request tools, which
 
 Change `--agent mcp` to `--agent tool` and rerun. The shared calculator still returns **75**. The tool result's shape changes because the direct function call does not use MCP's response wrapper.
 
-## What you built
+## ✅ What you built
 
 ![The complete application: ADK coordinates the model and tools, LiteLLM connects providers, MCP exposes the tools, and Phoenix receives traces.](images/architecture.svg)
 

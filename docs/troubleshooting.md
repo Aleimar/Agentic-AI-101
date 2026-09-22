@@ -1,8 +1,8 @@
-# Something did not work. Start here.
+# 🧯 Something did not work. Start here.
 
 Read the last few lines in the terminal where the failing server runs. The browser often shows less detail. Do not share API keys or private conversation text when asking for help.
 
-## Check the basics
+## 🩺 Check the basics
 
 From the repository root, run:
 
@@ -29,7 +29,7 @@ If you are working without a key, use `python scripts/check_setup.py --offline`.
 | Agent answers without using a tool | Select `tool_agent` or `mcp_agent`, start a new session, and explicitly ask it to use the relevant tools. Check tool descriptions and instructions in Lesson 2. |
 | The checker asks for a different provider key | Match the prefix in `MODEL` to the key: `openai/` → `OPENAI_API_KEY`, `gemini/` → `GEMINI_API_KEY`, `anthropic/` → `ANTHROPIC_API_KEY`. A key from one vendor does not authenticate to another. |
 
-## ADK works but Phoenix is empty
+## 🔎 ADK works but Phoenix is empty
 
 1. Check that `phoenix serve` is running and http://localhost:6006 opens.
 2. Check `.env`: `ENABLE_TRACING=true` and `PHOENIX_COLLECTOR_ENDPOINT=http://127.0.0.1:6006/v1/traces`.
@@ -41,7 +41,7 @@ The samples attach an exporter to ADK's existing tracing provider. You do not ne
 
 To continue the chat exercise temporarily without exporting traces, set `ENABLE_TRACING=false` and restart ADK. Turn it back on for the tracing lesson.
 
-## MCP does not connect
+## 🔌 MCP does not connect
 
 Run this from the repository root:
 
@@ -55,7 +55,7 @@ The MCP child process uses the same Python interpreter as ADK. It does not requi
 
 If Inspector has no break argument, complete the function edit in chapter 2 and reconnect so it launches a fresh server. If Inspector itself cannot start, check its Node requirement in [chapter 5](05-mcp.md#2-open-mcp-inspector); the Python client uses the existing environment.
 
-## The optional gateway does not respond
+## 🔀 The optional gateway does not respond
 
 Use the complete instructions in [Lesson 3](03-litellm.md). The gateway runs in its own third terminal. ADK's `LITELLM_API_KEY` must match the gateway password. Set at least one provider key: `OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`. The launcher enables only the corresponding routes.
 

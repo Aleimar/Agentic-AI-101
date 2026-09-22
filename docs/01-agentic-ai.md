@@ -1,4 +1,4 @@
-# 1. Understand the agent you just ran
+# 🧠 1. Understand the agent you just ran
 
 **Goal:** connect the agent's components to the 60-minute calculation, then see conversation memory at work.
 
@@ -6,7 +6,7 @@ An **LLM agent** uses a large language model to choose actions toward a goal. Yo
 
 ![The model chooses an action, ADK runs the tool, and the result becomes context for the next decision.](images/agent-loop.svg)
 
-## Find the components in code
+## 🔎 Find the components in code
 
 Open [`agents/tool_agent/agent.py`](../agents/tool_agent/agent.py). Its main configuration is:
 
@@ -32,7 +32,7 @@ For the calculator request, the model proposes `calculate_study_time(4, 15)`. AD
 
 The result feeds the next decision. This feedback pattern relates to [ReAct](https://arxiv.org/html/2210.03629v3), which studies reasoning, actions, and observations. Our example uses ADK's tool loop; it has no separately configured planner.
 
-## Try memory in the browser
+## ▶️ Try memory in the browser
 
 In **tool_agent**, start a new session. Send these as two separate messages:
 
@@ -48,7 +48,7 @@ Inspect the second message's tool call. It should contain `lessons: 4`, although
 
 Start another new session and send only the second message. Without the earlier count, the agent should ask for it. Inspect what it actually does: instructions guide model behavior, so a guessed value is something to fix and observe in later chapters.
 
-## Know what “memory” means here
+## 🗂️ Know what “memory” means here
 
 | Term | Meaning |
 | --- | --- |
