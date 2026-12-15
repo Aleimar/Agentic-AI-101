@@ -1,104 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
-  <title id="title">Inside an agent: context, decisions, and action</title>
-  <desc id="desc">Google ADK coordinates the agent. A goal and instructions, plus working memory from the current conversation, guide the LLM. It can answer or request a tool. ADK executes Python or MCP tools against lesson data and calculations. Results or errors return to working memory for the next model request. Planning happens through model decisions in this workshop. Durable cross-session memory is an optional extension and is not implemented.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" id="agent-scene" width="1200" height="960" viewBox="0 0 600 480" role="img" aria-labelledby="scene-title scene-description">
+  <title id="scene-title">How the study planner answers a question</title>
+  <desc id="scene-description">A student asks how long four lessons of 15 minutes each take. ADK sends the question, instructions and chat history to the model. The model asks ADK to run calculate_study_time with 4 and 15. Python returns 60. ADK sends that result to the model, which replies that the student needs 60 minutes.</desc>
   <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#172c43" opacity=".07"/></pattern>
-    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#087f8c"/></marker>
-    <marker id="memory-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#7057d9"/></marker>
-    <style>
-      text{font-family:Arial,Helvetica,sans-serif;fill:#172c43}
-      .title{font-size:36px;font-weight:700;letter-spacing:-.7px}
-      .subtitle{font-size:18px;fill:#496079}
-      .tag{font-size:12px;font-weight:700;letter-spacing:1.2px}
-      .head{font-size:22px;font-weight:700;letter-spacing:-.25px}
-      .body{font-size:17px}
-      .small{font-size:15px;fill:#496079}
-      .flow{fill:none;stroke:#087f8c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
-      .icon{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    </style>
+    <pattern id="scene-dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="#e0daf9"/>
+    </pattern>
+    <clipPath id="student-portrait"><circle cx="71" cy="67" r="40"/></clipPath>
   </defs>
-  <rect width="1200" height="880" rx="24" fill="#fffaf2"/>
-  <rect width="1200" height="880" rx="24" fill="url(#dots)"/>
-  <rect x="40" y="36" width="38" height="38" rx="12" fill="#087f8c"/>
-  <path d="M51 56L57 62L68 49" class="icon" stroke="#fff"/>
-  <text x="92" y="60" class="tag">AGENTIC AI 101 / THE BUILDING BLOCKS</text>
-  <text x="40" y="118" class="title">Give a model context. Let it take the next step.</text>
-  <text x="40" y="152" class="subtitle">Your agent combines a goal, conversation memory, and tools in one execution loop.</text>
-  <circle cx="1129" cy="64" r="20" fill="#efb84a" opacity=".3"/>
-  <path d="M1090 107H1124M1107 90V124" stroke="#ee7759" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="DM Sans, Arial, sans-serif" font-weight="700" fill="#191735" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="600" height="480" rx="22" fill="#f3f0ff"/>
+    <rect width="600" height="480" rx="22" fill="url(#scene-dots)"/>
 
-  <rect x="40" y="192" width="1120" height="523" rx="24" fill="#fff" stroke="#dce5e8" stroke-width="1.5"/>
-  <rect x="60" y="210" width="182" height="31" rx="15.5" fill="#e3f3f2"/>
-  <text x="77" y="231" class="tag" fill="#087f8c">GOOGLE ADK RUNTIME</text>
-  <text x="260" y="231" class="small">Coordinates model calls, tool execution, and session updates</text>
+    <!-- The student's question supplies both arguments. -->
+    <g stroke="#1d1939" stroke-width="2.8">
+      <g clip-path="url(#student-portrait)">
+        <circle cx="71" cy="67" r="40" fill="#cfbaff" stroke="none"/>
+        <path d="M35 114Q38 87 65 85H75Q99 86 104 114" fill="#ffb444"/>
+        <path d="M63 78V90Q72 97 80 90V77" fill="#f49d68"/>
+        <path d="M48 68C36 57 42 40 52 39C50 29 65 30 70 33C81 25 96 34 96 43Q108 50 98 67Z" fill="#38305d"/>
+        <path d="M51 64C44 58 40 71 52 74C56 92 89 92 94 73C105 70 102 59 95 63L93 55Q78 56 72 46Q67 57 52 58Z" fill="#ffbd8c"/>
+        <path d="M64 65V68M83 65V68" stroke-width="4"/>
+        <path d="M69 76Q74 81 79 75" stroke-width="2.4" fill="none"/>
+        <path d="M55 72H59M87 72H90" stroke="#f4866e" stroke-width="3.4"/>
+        <path d="M57 87Q52 91 62 95L71 100L82 95Q91 90 85 87L81 86Q74 94 62 86Z" fill="#ffd070"/>
+        <path d="M65 97V103M78 97V103" stroke-width="2"/>
+      </g>
+      <circle cx="71" cy="67" r="40" fill="none"/>
+      <path d="M156 26H551Q573 26 573 48V94Q573 116 551 116H156Q134 116 134 94V78L118 66L134 61V48Q134 26 156 26Z" fill="#d6cbfc" stroke="none"/>
+      <path id="question-bubble" d="M156 21H551Q573 21 573 43V89Q573 111 551 111H156Q134 111 134 89V73L118 61L134 56V43Q134 21 156 21Z" fill="#fff" stroke="#aea0d9" stroke-width="2"/>
+    </g>
+    <g font-size="25.5" letter-spacing="-.55">
+      <text x="157" y="58">I have <tspan fill="#5e2bc9" font-weight="800">4 lessons.</tspan></text>
+      <text x="157" y="89">How long at <tspan fill="#5e2bc9" font-weight="800">15 minutes</tspan> each?</text>
+    </g>
 
-  <!-- Context enters from the left. -->
-  <rect x="80" y="282" width="270" height="130" rx="18" fill="#fff6df" stroke="#ecd69f"/>
-  <circle cx="112" cy="308" r="12" class="icon" stroke="#b78018"/>
-  <circle cx="112" cy="308" r="5" class="icon" stroke="#b78018"/>
-  <path d="M113 307L123 297M118 297H123V302" class="icon" stroke="#b78018"/>
-  <text x="140" y="312" class="tag">DIRECTION</text>
-  <text x="100" y="347" class="head">Goal + instructions</text>
-  <text x="100" y="376" class="body">The user's task</text>
-  <text x="100" y="399" class="small">+ your agent's guidance</text>
+    <!-- The model requests a call. The runtime sends the result back. -->
+    <g fill="none" stroke-width="3.5">
+      <g id="call-path" stroke="#7042d9">
+        <path id="outbound" d="M199 203Q300 168 401 203"/>
+        <path d="M391 190L402 203L386 208"/>
+      </g>
+      <g id="result-path" stroke="#128066">
+        <path id="inbound" d="M401 228Q300 263 199 228"/>
+        <path d="M209 241L198 228L214 223"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="23" letter-spacing="-.55">
+      <text x="300" y="167" fill="#5829b8">Call (4, 15)</text>
+      <text x="300" y="282" fill="#09674d">60 minutes</text>
+    </g>
+    <g id="packet" opacity="0">
+      <circle r="12" fill="#fff"/>
+      <circle r="9.5" stroke="#211939" stroke-width="2.5" fill="#ffb63e"/>
+      <circle r="2.8" cx="-3" cy="-3" fill="#fff"/>
+    </g>
 
-  <rect x="80" y="475" width="270" height="155" rx="18" fill="#f1edff" stroke="#d7ccf5"/>
-  <path d="M101 495H122V511H111L105 516V511H101ZM107 501H117M107 505H115" class="icon" stroke="#7057d9"/>
-  <text x="140" y="507" class="tag">WORKING MEMORY</text>
-  <text x="100" y="543" class="head">Conversation context</text>
-  <text x="100" y="575" class="body">Messages + tool results</text>
-  <text x="100" y="601" class="small">Sent with the next model request</text>
+    <!-- A small jointed antenna and eyes follow the traveling value. -->
+    <g stroke="#1d1939" stroke-width="3.8">
+      <g id="antenna">
+        <path d="M106 174V143" stroke-width="4.5"/>
+        <circle cx="106" cy="141" r="9" fill="#ffaf3b"/>
+        <circle cx="103" cy="138" r="2.7" fill="white" stroke="none"/>
+      </g>
+      <rect x="34" y="193" width="146" height="45" rx="15" fill="#a98aff"/>
+      <path d="M41 207v10m132-10v10" stroke="#dfd3ff" stroke-width="4"/>
+      <rect x="49" y="162" width="116" height="99" rx="33" fill="#cabadf"/>
+      <rect x="49" y="161" width="116" height="92" rx="32" fill="#fff"/>
+      <rect x="60" y="180" width="94" height="61" rx="25" fill="#1d1939" stroke-width="2.5"/>
+      <path d="M71 199Q75 188 88 188H112" stroke="#423b64" fill="none" stroke-width="4"/>
+      <g id="robot-eyes" fill="#75f5cb" stroke="none">
+        <rect x="80" y="201" width="11" height="19" rx="5.5"/>
+        <rect x="123" y="201" width="11" height="19" rx="5.5"/>
+      </g>
+      <path id="happy-eyes" d="M77 212Q85 194 94 212M120 212Q129 194 137 212" stroke="#75f5cb" stroke-width="5.5" fill="none" opacity="0"/>
+      <path d="M100 219Q107 227 114 219" fill="none" stroke="#75f5cb" stroke-width="3.5"/>
+      <path d="M76 224h7m48 0h7" stroke="#ef9ad5" stroke-width="3"/>
+    </g>
+    <g id="sparkles" stroke="#211939" fill="#ffbc40" stroke-width="2.8">
+      <path d="M159 126Q160 142 174 143Q160 145 159 160Q156 145 143 143Q157 141 159 126Z"/>
+      <path d="M47 149Q48 159 57 160Q48 162 47 172Q45 162 36 160Q45 159 47 149Z"/>
+    </g>
 
-  <!-- The central model chooses a response or a tool call. -->
-  <rect x="450" y="365" width="300" height="200" rx="24" fill="#172c43"/>
-  <rect x="450" y="365" width="7" height="200" rx="3.5" fill="#087f8c"/>
-  <rect x="477" y="390" width="23" height="23" rx="4" class="icon" stroke="#efb84a"/>
-  <path d="M483 397H494V407H483ZM482 385V390M490 385V390M482 413V418M490 413V418M472 395H477M472 405H477M500 395H505M500 405H505" class="icon" stroke="#efb84a"/>
-  <text x="519" y="407" class="tag" style="fill:#efb84a">LLM / DECISIONS</text>
-  <text x="476" y="448" class="head" style="fill:#fff">Choose the next step</text>
-  <text x="476" y="481" class="body" style="fill:#e5edf5">Use the goal, context,</text>
-  <text x="476" y="506" class="body" style="fill:#e5edf5">and available tools.</text>
-  <text x="476" y="540" class="small" style="fill:#b9cbdc">Planning happens in this loop</text>
-
-  <rect x="450" y="259" width="300" height="53" rx="17" fill="#edf7f2" stroke="#c2dece"/>
-  <path d="M470 278H488V290H481L475 294V290H470" class="icon" stroke="#087f8c"/>
-  <text x="503" y="292" font-size="18" font-weight="700">Answer or ask for input</text>
-
-  <!-- Tools connect the model's request to executable code. -->
-  <rect x="850" y="300" width="270" height="132" rx="18" fill="#e7f5f3" stroke="#b6dcd6"/>
-  <path d="M877 320L870 327L877 334M887 320L894 327L887 334M884 317L880 337" class="icon" stroke="#087f8c"/>
-  <text x="910" y="332" class="tag">AVAILABLE ACTIONS</text>
-  <text x="870" y="370" class="head">Tools</text>
-  <text x="870" y="402" class="body">Python functions or MCP</text>
-
-  <rect x="850" y="515" width="270" height="115" rx="18" fill="#fff0eb" stroke="#f0cdc1"/>
-  <path d="M871 540H894V556H871ZM871 545H894M879 545V556M887 545V556" class="icon" stroke="#c65a40"/>
-  <text x="910" y="551" class="tag">ENVIRONMENT</text>
-  <text x="870" y="589" class="head">Data + calculations</text>
-  <text x="870" y="614" class="small">What our tools work with</text>
-
-  <path class="flow" d="M350 347H400V410H448"/>
-  <path class="flow" d="M350 550H400V500H448"/>
-  <path class="flow" d="M600 365V314"/>
-  <text x="618" y="344" class="small">respond</text>
-  <path class="flow" d="M750 425H800V366H848"/>
-  <text x="765" y="456" class="small">tool call</text>
-  <path class="flow" d="M985 432V513"/>
-  <text x="1004" y="477" class="small">ADK executes</text>
-
-  <!-- Each observation becomes context for the next model request. -->
-  <path class="flow" d="M985 630V675H215V632"/>
-  <rect x="427" y="658" width="351" height="34" rx="17" fill="#e7f5f3"/>
-  <text x="447" y="681" font-size="16" font-weight="700">Observation: a tool result or an error</text>
-
-  <!-- Durable memory is deliberately outside this workshop's runtime. -->
-  <rect x="80" y="755" width="440" height="89" rx="18" fill="#f8f5ff" stroke="#7057d9" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <path d="M103 779V797C103 803 127 803 127 797V779M103 788C103 794 127 794 127 788" class="icon" stroke="#7057d9"/>
-  <ellipse cx="115" cy="779" rx="12" ry="5" class="icon" stroke="#7057d9"/>
-  <text x="144" y="788" class="head">Cross-session memory</text>
-  <text x="103" y="825" class="small">Optional extension / not built in this workshop</text>
-  <path d="M100 755V736H57V550H78" fill="none" stroke="#7057d9" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#memory-arrow)"/>
-  <text x="575" y="780" class="tag" style="fill:#7057d9">KEEP SOMETHING FOR LATER?</text>
-  <text x="575" y="810" class="body">Add storage + retrieval across sessions.</text>
-  <text x="575" y="835" class="small">Saved chats need retrieval to become model context.</text>
+    <!-- The calculator's display and equals key change during the Python step. -->
+    <g stroke="#1d1939" stroke-width="3.7">
+      <rect x="436" y="145" width="115" height="122" rx="20" fill="#31b697"/>
+      <rect x="436" y="139" width="115" height="121" rx="20" fill="#84f0cf"/>
+      <rect x="448" y="150" width="91" height="39" rx="9" fill="#f6fffb" stroke-width="3"/>
+      <text id="display" x="493.5" y="178" font-size="25" text-anchor="middle" font-weight="800" stroke="none">60</text>
+      <g fill="#fff" stroke-width="2.9">
+        <rect x="449" y="199" width="24" height="20" rx="5"/>
+        <rect x="482" y="199" width="24" height="20" rx="5"/>
+        <rect x="449" y="229" width="24" height="20" rx="5"/>
+        <rect x="482" y="229" width="24" height="20" rx="5"/>
+        <rect id="equals-key" x="515" y="199" width="23" height="50" rx="6" fill="#ffb13c"/>
+      </g>
+      <path d="M456 209H466M461 204V214M489 209H499M457 235L465 243M457 243L465 235M489 239H499M494 234H494.1M494 244H494.1M522 220H531M522 228H531" fill="none" stroke-width="2.7"/>
+    </g>
+    <g font-family="Plus Jakarta Sans, Arial, sans-serif" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="-.65">
+      <text x="107" y="304">Model</text>
+      <text x="493" y="304">Python tool</text>
+    </g>
+    <rect x="23" y="328" width="554" height="132" rx="19" fill="#211c42"/>
+    <g fill="#766f95">
+      <rect x="390" y="352" width="34" height="6" rx="3"/>
+      <rect x="432" y="352" width="34" height="6" rx="3"/>
+      <rect x="474" y="352" width="34" height="6" rx="3"/>
+      <rect x="516" y="352" width="34" height="6" rx="3"/>
+      <rect id="step-marker" x="516" y="352" width="34" height="6" rx="3" fill="#94f6d5"/>
+    </g>
+    <g font-size="24" font-weight="550" fill="white" letter-spacing="-.35">
+      <g data-scene="1" opacity="0">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">01  ·  CONTEXT</text>
+        <text x="48" y="403">ADK sends the question, instructions</text>
+        <text x="48" y="434">and chat history to the model.</text>
+      </g>
+      <g data-scene="2" opacity="0">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">02  ·  TOOL CALL</text>
+        <text x="48" y="403">The model asks ADK to run</text>
+        <text x="48" y="434" font-family="ui-monospace, Menlo, monospace" font-weight="700" fill="#ffce78">calculate_study_time(4, 15)</text>
+      </g>
+      <g data-scene="3" opacity="0">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">03  ·  TOOL RESULT</text>
+        <text x="48" y="403">Python multiplies 4 × 15. ADK sends</text>
+        <text x="48" y="434">the result back to the model.</text>
+      </g>
+      <g data-scene="4">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">04  ·  REPLY</text>
+        <text x="48" y="403">The model uses the result to answer.</text>
+        <text x="48" y="434" fill="#ffce78" font-weight="800">“You’ll need 60 minutes.”</text>
+      </g>
+    </g>
+  </g>
 </svg>

@@ -15,7 +15,7 @@ from workshop_tracing import setup_tracing
 
 def create_model() -> LiteLlm:
     """Use a provider directly, or the optional local LiteLLM gateway."""
-    model = os.getenv("MODEL", "openai/gpt-5.4-mini").strip()
+    model = os.getenv("MODEL", "openai/gpt-6.1-terra").strip()
     provider, separator, model_name = model.partition("/")
     if not separator or not provider.strip() or not model_name.strip():
         raise ValueError("Set MODEL to provider/model-name in .env; see .env.example.")

@@ -53,7 +53,7 @@ def main() -> int:
         print("FIX: Copy .env.example to .env, then edit it (docs/00-setup.md, step 2).")
         problems += 1
     load_dotenv(ROOT / ".env", override=False)
-    model = os.getenv("MODEL", "openai/gpt-5.4-mini").strip()
+    model = os.getenv("MODEL", "openai/gpt-6.1-terra").strip()
     provider, separator, model_name = model.partition("/")
     print(f"Model: {model or '(empty)'}")
     if not separator or not provider.strip() or not model_name.strip():

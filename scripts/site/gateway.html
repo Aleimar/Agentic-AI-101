@@ -1,0 +1,4 @@
+<div class="routes" role="img" aria-label="ADK connects to LiteLLM Proxy, which routes a request to OpenAI, Gemini, or Claude.">
+  <strong>{{ nodes[0] }}</strong><span>→</span><strong>{{ nodes[1] }}</strong><span>→</span>
+  <div>{% for node in nodes[2:] %}<strong>{{ node }}</strong>{% endfor %}</div>
+</div>

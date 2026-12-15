@@ -22,7 +22,7 @@ root_agent = Agent(
 
 For a quick behavior change, open [`agents/hello_agent/agent.py`](../agents/hello_agent/agent.py) and add this line inside its existing `instruction` string:
 
-```text
+```text Agent instruction
 Answer using exactly three short numbered points.
 ```
 
@@ -32,13 +32,13 @@ Restart ADK Web, select `hello_agent`, start a new session, and ask `What is an 
 
 Select `tool_agent` and send:
 
-```text
+```text ADK Web · tool_agent
 Use calculate_study_time for 4 lessons at 15 minutes each.
 ```
 
 Open the tool call and response in ADK Web. The arguments should contain `lessons: 4` and `minutes_per_lesson: 15`; the result should contain `total_minutes: 60`. These events show that your code ran.
 
-## ✏️ Edit the calculator to include breaks
+## Edit the calculator to include breaks
 
 Open [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py). **Replace the existing `calculate_study_time` function** with this version. Leave `get_workshop_info` unchanged.
 
@@ -96,7 +96,7 @@ Call your function directly; this needs no API key:
 python -c 'from agents.tool_agent.tools import calculate_study_time; print(calculate_study_time(4, 15, 5))'
 ```
 
-```text
+```text Expected result
 {'status': 'success', 'lessons': 4, 'minutes_per_lesson': 15, 'minutes_per_break': 5, 'study_minutes': 60, 'break_minutes': 15, 'total_minutes': 75, 'total_hours': 1.25}
 ```
 
@@ -106,7 +106,7 @@ Try changing the call to `(1, 15, 5)` and then `(4, 15, -5)`. One lesson returns
 
 In [`agents/tool_agent/agent.py`](../agents/tool_agent/agent.py), replace only the study-time guidance inside the existing `instruction` string with:
 
-```text
+```text Agent instruction
 For study-time arithmetic with equally long lessons, always call
 calculate_study_time. Ask for the lesson count and minutes per lesson
 if either is missing. Use zero minutes per break unless the user requests
@@ -120,8 +120,8 @@ The function already appears in `tools=[...]`, so its registration stays the sam
 adk web agents --port 8000
 ```
 
-```text
-Plan 4 lessons at 15 minutes each, with 5-minute breaks between lessons.
+```text ADK Web · tool_agent
+Use calculate_study_time to plan 4 lessons at 15 minutes each, with 5-minute breaks between lessons.
 ```
 
 | Look at | Expected change |
@@ -129,6 +129,10 @@ Plan 4 lessons at 15 minutes each, with 5-minute breaks between lessons.
 | Tool arguments | `minutes_per_break: 5` alongside `4` lessons and `15` minutes |
 | Tool result | `study_minutes: 60`, `break_minutes: 15`, `total_minutes: 75` |
 | Final response | A 75-minute plan based on the result |
+
+![ADK Web showing the edited calculator's tool response: 60 study minutes, 15 break minutes, and 75 total minutes.](images/adk-web-tool-result.png)
+
+*Select the checked calculator event and scroll to Function Responses in Info. Look for 60 study minutes, 15 break minutes, and 75 total minutes.*
 
 Start a **new session** and send `Use calculate_study_time for 4 lessons at 15 minutes each, without breaks.` The total returns to 60. Keep your edit: Phoenix will let you inspect this call, and the MCP server imports this same function.
 

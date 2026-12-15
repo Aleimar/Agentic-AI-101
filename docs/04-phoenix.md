@@ -16,18 +16,22 @@ PHOENIX_PROJECT_NAME=agentic-ai-101
 
 Restart ADK if you changed these settings. Open [ADK Web](http://127.0.0.1:8000), choose `tool_agent`, start a new session, and send:
 
-```text
+```text ADK Web · tool_agent
 Use calculate_study_time to plan 4 lessons at 15 minutes each,
 with 5-minute breaks between lessons.
 ```
 
 This uses your calculator edit from [chapter 2](02-google-adk.md). Complete that edit first if your function still accepts only two arguments.
 
-Open [Phoenix](http://127.0.0.1:6006), select **agentic-ai-101**, and open the newest trace. Allow a few seconds for export, then refresh if needed. Find the span named `execute_tool calculate_study_time` and open its attributes.
+Open [Phoenix](http://127.0.0.1:6006), select **agentic-ai-101**, and open **Traces**. Allow a few seconds for export, then refresh if needed. Open the newest **invocation** and select `execute_tool calculate_study_time`. Drag the left edge of the trace panel and its inner divider to make room for the timeline. Use the stopwatch icon if timings are hidden.
 
-The raw attributes include JSON strings like these when content capture is enabled:
+![Phoenix trace overview with the agent, model calls, calculator tool span, and their durations.](images/phoenix-trace-overview.png)
 
-```text
+*The calculator runs between two model calls. Its time rounds to 0 ms here. Your model name and timings can differ.*
+
+Choose **Attributes** on the tool span. In the table, search for `gcp.vertex.agent.tool_` and turn on row wrapping with the button next to search. With content capture enabled, the raw attributes include these JSON strings.
+
+```text Span attributes
 gcp.vertex.agent.tool_call_args =
   {"lessons": 4, "minutes_per_lesson": 15, "minutes_per_break": 5}
 
@@ -38,6 +42,10 @@ gcp.vertex.agent.tool_response =
 ```
 
 Compare **arguments → returned data → final answer**. Wrong arguments point to the model's tool selection; correct arguments with a wrong total point to your function. Correct tool data with a wrong answer points to the final response.
+
+![Phoenix calculator span attributes showing lessons 4, minutes_per_lesson 15, minutes_per_break 5, and total_minutes 75.](images/phoenix-tool-details.png)
+
+*Check the call arguments for 4, 15, and 5. The response shows 75 total minutes.*
 
 ## ✏️ Make a slow tool, then find it
 
@@ -54,6 +62,10 @@ In [`agents/tool_agent/tools.py`](../agents/tool_agent/tools.py), add these two 
 4. Remove both lines and restart ADK. Keep your break calculation.
 
 You have traced a performance problem directly to the code you edited. Compare the **tool span**, since model latency can change between requests.
+
+![Phoenix timeline with the delayed calculator tool span selected and a duration of at least one second.](images/phoenix-slow-tool.png)
+
+*The yellow bar on the calculator row now lasts 1 s. The whole request took 4 s in this run.*
 
 ## ⏱️ What else can you inspect?
 

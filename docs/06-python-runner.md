@@ -16,12 +16,16 @@ python scripts/run_agent.py --agent mcp \
 
 This makes model requests using your configured provider. The first reply may ask for lesson duration. In the second turn, look for:
 
-```text
+```text Example tool calls
 CALL get_workshop_info: {"topic": "mcp"}
 CALL calculate_study_time: {"lessons": 4, "minutes_per_lesson": 15, "minutes_per_break": 5}
 ```
 
 Order and wording can vary. The MCP result wraps the function's JSON in a `content` text block: find `total_minutes: 75` there. The answer should use that result. Open Phoenix to see the corresponding execution traces.
+
+![Phoenix showing mcp_agent invoking get_workshop_info and calculate_study_time, with 75 total minutes in the nested MCP response.](images/phoenix-python-runner.png)
+
+*The second turn uses both MCP tools. Inside the calculator response, follow content to text to find the 75-minute result.*
 
 ## 🔎 2. Follow the session in code
 
@@ -65,6 +69,14 @@ print(
 ```
 
 Run the two-message command again. You now see which events request tools, which return results, and which finish a response. Keep the existing `CALL`, `RESULT`, and `ANSWER` output beside your new lines. ADK owns execution; printing a call is not an instruction to execute the function again. [ADK event loop](https://adk.dev/runtime/event-loop/)
+
+In our run, these three `EVENT` lines appeared during the second turn. The model requested both tools together. Other models may spread the calls across more events.
+
+```text Example events
+EVENT author=mcp_agent calls=2 results=0 final=False
+EVENT author=mcp_agent calls=0 results=2 final=False
+EVENT author=mcp_agent calls=0 results=0 final=True
+```
 
 Change `--agent mcp` to `--agent tool` and rerun. The shared calculator still returns **75**. The tool result's shape changes because the direct function call does not use MCP's response wrapper.
 

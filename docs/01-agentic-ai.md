@@ -36,15 +36,19 @@ The result feeds the next decision. This feedback pattern relates to [ReAct](htt
 
 In **tool_agent**, start a new session. Send these as two separate messages:
 
-```text
+```text First message
 I have 4 lessons.
 ```
 
-```text
+```text Second message
 Use calculate_study_time for those lessons at 15 minutes each.
 ```
 
 Inspect the second message's tool call. It should contain `lessons: 4`, although that message never gave the number. ADK supplied the earlier conversation as context. The first reply may ask for the missing duration.
+
+![ADK Web showing two messages and the second turn's function call with lessons 4 and minutes_per_lesson 15.](images/adk-web-memory.png)
+
+*Select the lightning bolt on the second turn. Under Function Calls, the 4 comes from the first message and the 15 comes from the second.*
 
 Start another new session and send only the second message. Without the earlier count, the agent should ask for it. Inspect what it actually does: instructions guide model behavior, so a guessed value is something to fix and observe in later chapters.
 

@@ -1,0 +1,13 @@
+{% from "icons.html" import icon %}
+<figure id="{{ pic.id }}" class="{{ 'checkpoint' if pic.lesson is defined else 'diagram' }}">
+  <a class="picture" data-enlarge href="{{ pic.src }}">
+    <img loading="lazy" src="{{ pic.src }}" alt="{{ pic.alt }}"{% if pic.width %} width="{{ pic.width }}" height="{{ pic.height }}"{% endif %}>
+    <span class="zoom">{{ icon('zoom',18) }}<span class="sr-only">Enlarge</span></span>
+  </a>
+{% if pic.caption %}
+  <figcaption><strong>{{ icon('check',16) }} Checkpoint</strong> {{ pic.caption }}</figcaption>
+{% endif %}
+</figure>
+{% if pic.id == "adk-web-tool-result" %}
+  {% include "calculator.html" %}
+{% endif %}

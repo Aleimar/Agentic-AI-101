@@ -4,7 +4,7 @@
 
 Continue with the calculator you edited in [chapter 2](02-google-adk.md): four 15-minute lessons plus three 5-minute breaks = **75 minutes**.
 
-```text
+```text MCP connections
 Inspector ── MCP ──► server.py ──► your Python functions
 ADK agent ── MCP ──► server.py ──► the same Python functions
 ```
@@ -33,19 +33,25 @@ The file already sets the import path. `add_tool()` turns your functions' names,
 
 ## 2. Open MCP Inspector
 
-Inspector is a separate Node application, outside `requirements.txt`. The current release requires **Node 22.19.0+**. Check `node --version` first. This walkthrough follows the [official Inspector guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector); it was not run in this project's prepared environment.
+Inspector runs with Node.js, separately from `requirements.txt`. Check `node --version` first. The [Inspector guide](https://modelcontextprotocol.io/docs/tools/inspector) lists the supported versions. For Inspector 2.16.0, use Node **22.23.4+** on the 22.x line, **24.22.1+** on 24.x, or **26.12.1+**. The screenshots use Node 26.13.0.
 
 From the repository root, in another terminal:
 
 ```bash
-npx @modelcontextprotocol/inspector .venv/bin/python mcp_server/server.py
+npx @modelcontextprotocol/inspector@2.16.0 .venv/bin/python mcp_server/server.py
 ```
 
 If Inspector is missing, `npx` asks to download it into the npm cache. That is an additional download; skip this command if you want to use only the existing environment. [npm's npx documentation](https://docs.npmjs.com/cli/v11/commands/npx/)
 
-Open the **URL printed by the terminal**, including its session token. In **Servers**, connect the supplied stdio server. For a manual connection, choose stdio and use the absolute path to `.venv/bin/python` as the command, and the absolute path to `mcp_server/server.py` as its argument.
+Open the **URL printed by the terminal**, including its session token. Keep this URL private. In **Servers**, switch on **python**. The read-only notice applies to the server list. You can still run its tools. For a manual connection, choose stdio and use the absolute path to `.venv/bin/python` as the command, and the absolute path to `mcp_server/server.py` as its argument.
 
-Open **Tools** to see `get_workshop_info` and `calculate_study_time`. Select the calculator and inspect its schema: two required integers and, after your edit, optional `minutes_per_break` with default `0`. Fill the form and call it:
+Open **Tools** to see `get_workshop_info` and `calculate_study_time`. Select the calculator and inspect its schema: two required integers and, after your edit, optional `minutes_per_break` with default `0`.
+
+![MCP Inspector with both workshop tools listed and the calculator schema showing the optional minutes_per_break field.](images/mcp-inspector-tools.png)
+
+*The two required fields have red stars. Minutes Per Break starts at 0.*
+
+Fill the three fields with `4`, `15`, and `5`, then choose **Execute Tool**. You can also switch on **Edit as JSON** and paste the arguments.
 
 ```json
 {
@@ -67,11 +73,15 @@ The result should include:
 }
 ```
 
+![MCP Inspector calling the calculator with 4 lessons, 15 minutes per lesson, and 5-minute breaks, and returning 75 total minutes.](images/mcp-inspector-result.png)
+
+*Compare the three inputs with Results. The MCP server returned 75 minutes without calling a model.*
+
 Open **Protocol** to follow discovery and the tool request/response; **Console** shows this stdio server's diagnostics. Inspector's [web guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/web) explains these views.
 
 If the break field is missing, finish Chapter 2, then disconnect and reconnect to start a fresh server process. The unchanged starter calculator accepts two arguments and returns **60**.
 
-Now set `lessons` to `0` and call again. Our function returns `status: "error"` with a message. That is application data: the MCP exchange can succeed with `isError: false`. Inspect the result, not just the connection indicator.
+Now set `lessons` to `0` and call again. History can show **OK** while Results says `status: "error"` and `lessons must be a positive whole number.` The MCP exchange succeeded, but Python rejected the input. Always check the body of the result.
 
 **Using only Python?** Run the same discovery and calls with [`scripts/mcp_client.py`](../scripts/mcp_client.py):
 

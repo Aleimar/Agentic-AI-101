@@ -4,12 +4,14 @@
 
 Continue with the break-time edit from chapter 2. Keep this request for each run:
 
-```text
+```text ADK Web · tool_agent
 Use calculate_study_time for 4 lessons at 15 minutes each,
 with 5-minute breaks between lessons.
 ```
 
 The tool should return **75 minutes**, whichever model requests it.
+
+Using the [local MLX setup](00-setup.md#local-chat-on-apple-silicon)? Keep that server running. You can [try the local gateway route](#use-a-local-model-with-the-proxy) or keep the direct local connection and [continue to Phoenix](04-phoenix.md).
 
 ## 1. Switch the model
 
@@ -17,15 +19,15 @@ Edit `.env`. Choose one provider and fill its key; keep one active `MODEL` line:
 
 | Provider | `MODEL` | Key |
 | --- | --- | --- |
-| OpenAI | `openai/gpt-5.4-mini` | `OPENAI_API_KEY` |
-| Google Gemini | `gemini/gemini-3.8-flash` | `GEMINI_API_KEY` |
-| Anthropic Claude | `anthropic/claude-sonnet-5` | `ANTHROPIC_API_KEY` |
+| [OpenAI GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | `openai/gpt-6.1-terra` | `OPENAI_API_KEY` |
+| [Google Gemini 4 Hydrogen](https://aistudio.google.com/docs/models/gemini-4-hydrogen) | `gemini/gemini-4-hydrogen` | `GEMINI_API_KEY` |
+| [Anthropic Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview) | `anthropic/claude-sonnet-5` | `ANTHROPIC_API_KEY` |
 
 Keep `LITELLM_API_BASE` and `LITELLM_API_KEY` blank for direct access. Restart ADK, select **tool_agent**, and send the request above. If you have another vendor's key, switch and repeat. With one key, continue to the gateway using that provider.
 
-Compare the tool arguments and final wording. LiteLLM translates provider interfaces; model behavior can differ. The Python calculation stays the same. [ADK LiteLLM adapter](https://adk.dev/agents/models/litellm/)
+Compare the tool arguments and final wording. The [ADK LiteLLM adapter](https://adk.dev/agents/models/litellm/) lets the agent use different provider APIs. For example, LiteLLM routes Terra tool calls through OpenAI’s Responses API. Your Python calculator stays the same.
 
-Model references: [OpenAI](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [Gemini](https://ai.google.dev/gemini-api/docs/models), [Claude](https://platform.claude.com/docs/en/models/overview). Each provider needs its own API access and quota.
+Each provider needs its own API access and quota. If a model is unavailable in your project, pick a tool-capable model you can access. Keep the provider prefix in `MODEL`. If you use the gateway below, update the corresponding route in `gateway/config.yaml` too.
 
 ## 🔎 2. Find the connection in Python
 
@@ -56,7 +58,7 @@ The proxy accepts a **model alias** and routes it to a provider. Open [`gateway/
 ```yaml
 - model_name: workshop-gemini
   litellm_params:
-    model: gemini/gemini-3.8-flash
+    model: gemini/gemini-4-hydrogen
     api_key: os.environ/GEMINI_API_KEY
 ```
 
@@ -81,9 +83,30 @@ source .venv/bin/activate
 python scripts/start_gateway.py
 ```
 
-Restart ADK. Send the same 75-minute request. Watch the gateway terminal receive the model request and ADK display the tool result.
+Restart ADK. Send the same 75-minute request. Watch the gateway terminal receive the model request and ADK display the tool result. With a hosted provider, [continue to step 4](#4-give-your-route-a-new-name).
 
-## ✏️ 4. Give your route a new name
+### Use a local model with the proxy
+
+For the optional MLX setup, add this route under `model_list` in `gateway/config.yaml`. Match the indentation of the existing routes and leave them in place.
+
+```yaml
+  - model_name: workshop-local
+    litellm_params:
+      model: openai/Qwen/Qwen2.5-1.5B-Instruct
+      api_base: http://127.0.0.1:8080/v1
+      api_key: os.environ/LOCAL_MODEL_KEY
+```
+
+Use these four lines in `.env`. Both keys here are local examples. In another terminal with the workshop environment active, start the gateway with `python scripts/start_gateway.py`. Restart ADK and send the calculator prompt. ADK now calls the proxy on port 4000, which forwards to MLX on 8080.
+
+```dotenv
+MODEL=openai/workshop-local
+LOCAL_MODEL_KEY=local-only
+LITELLM_API_BASE=http://127.0.0.1:4000/v1
+LITELLM_API_KEY=local-workshop-key
+```
+
+## 4. Give your route a new name
 
 In `gateway/config.yaml`, rename only the `model_name` of your active route to `study-assistant`. Keep its provider settings. Then update `.env`:
 
@@ -99,7 +122,13 @@ curl -H "Authorization: Bearer local-workshop-key" http://127.0.0.1:4000/v1/mode
 
 Use your own local password if you changed it. Expect `study-assistant` in the response. This lists routes without making a model request. Send the calculator prompt again: your new alias should still reach the same tool and return **75**.
 
-Keep the gateway running for the next chapters if using it. To return to direct access, restore your provider's `MODEL`, clear the two `LITELLM_*` settings, restart ADK, and stop the gateway.
+To check the alias, open the newest trace in Phoenix, select a `generate_content` span, and search **Attributes** for `model`. The next chapter walks through the trace view.
+
+![Phoenix trace with two generate_content calls using openai/study-assistant and the calculator between them.](images/phoenix-gateway.png)
+
+*The request model shows the gateway alias. The route configuration tells you which model actually answered.*
+
+Keep the gateway running for the next chapters if using it. To return to direct hosted access, restore your provider's `MODEL`, clear the two `LITELLM_*` settings, restart ADK, and stop the gateway. For direct local access, restore the [local chat settings](00-setup.md#local-chat-on-apple-silicon), remove `LOCAL_MODEL_KEY`, restart ADK, and stop the gateway.
 
 Next, inspect the model and tool execution in Phoenix.
 
