@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/workshop.css">
   <script defer src="assets/search-index.js"></script>
   <script defer src="assets/workshop.js"></script>
+  <script defer src="assets/agent-demo.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -211,9 +212,9 @@
 </svg></a>
     </aside>
   </section>
-  <section class="wrap components">
+  <section class="wrap components" id="what-youll-build" aria-labelledby="build-heading">
     <div>
-      <h2>What you’ll build</h2>
+      <h2 id="build-heading">What you’ll build</h2>
       <p>Google’s Agent Development Kit (ADK) runs your agent and its tools. LiteLLM connects your chosen model and can route requests through a shared gateway. Phoenix shows you which steps ran and how long they took. Model Context Protocol (MCP) lets other applications discover and call your Python tools. You’ll try it with MCP Inspector.</p>
       <p>Follow one example through three stages, from <code>hello_agent</code> to <code>tool_agent</code> to <code>mcp_agent</code>. Select one at a time in ADK Web.</p>
       <p>Start with the supplied code and make each change as you go. Later lessons use your edits.</p>
@@ -221,12 +222,162 @@
 <path d="M4 12h16m-7-7 7 7-7 7"/>
 </svg></a>
     </div>
-    <a class="picture" data-enlarge href="images/agent-components.svg">
-      <img loading="lazy" src="images/agent-components.svg" width="1200" height="880" alt="How instructions, memory, the model and the tools interact inside ADK">
-      <span class="zoom"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
-</svg><span class="sr-only">Enlarge</span></span>
-    </a>
+    <figure class="agent-demo">
+      <svg xmlns="http://www.w3.org/2000/svg" id="agent-scene" width="1200" height="960" viewBox="0 0 600 480" role="img" aria-labelledby="scene-title scene-description">
+  <title id="scene-title">How the study planner answers a question</title>
+  <desc id="scene-description">A student asks how long four lessons of 15 minutes each take. ADK sends the question, instructions and chat history to the model. The model asks ADK to run calculate_study_time with 4 and 15. Python returns 60. ADK sends that result to the model, which replies that the student needs 60 minutes.</desc>
+  <defs>
+    <pattern id="scene-dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="#e0daf9"/>
+    </pattern>
+    <clipPath id="student-portrait"><circle cx="71" cy="67" r="40"/></clipPath>
+  </defs>
+  <g font-family="DM Sans, Arial, sans-serif" font-weight="700" fill="#191735" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="600" height="480" rx="22" fill="#f3f0ff"/>
+    <rect width="600" height="480" rx="22" fill="url(#scene-dots)"/>
+
+    <!-- The student's question supplies both arguments. -->
+    <g stroke="#1d1939" stroke-width="2.8">
+      <g clip-path="url(#student-portrait)">
+        <circle cx="71" cy="67" r="40" fill="#cfbaff" stroke="none"/>
+        <path d="M35 114Q38 87 65 85H75Q99 86 104 114" fill="#ffb444"/>
+        <path d="M63 78V90Q72 97 80 90V77" fill="#f49d68"/>
+        <path d="M48 68C36 57 42 40 52 39C50 29 65 30 70 33C81 25 96 34 96 43Q108 50 98 67Z" fill="#38305d"/>
+        <path d="M51 64C44 58 40 71 52 74C56 92 89 92 94 73C105 70 102 59 95 63L93 55Q78 56 72 46Q67 57 52 58Z" fill="#ffbd8c"/>
+        <path d="M64 65V68M83 65V68" stroke-width="4"/>
+        <path d="M69 76Q74 81 79 75" stroke-width="2.4" fill="none"/>
+        <path d="M55 72H59M87 72H90" stroke="#f4866e" stroke-width="3.4"/>
+        <path d="M57 87Q52 91 62 95L71 100L82 95Q91 90 85 87L81 86Q74 94 62 86Z" fill="#ffd070"/>
+        <path d="M65 97V103M78 97V103" stroke-width="2"/>
+      </g>
+      <circle cx="71" cy="67" r="40" fill="none"/>
+      <path d="M156 26H551Q573 26 573 48V94Q573 116 551 116H156Q134 116 134 94V78L118 66L134 61V48Q134 26 156 26Z" fill="#d6cbfc" stroke="none"/>
+      <path id="question-bubble" d="M156 21H551Q573 21 573 43V89Q573 111 551 111H156Q134 111 134 89V73L118 61L134 56V43Q134 21 156 21Z" fill="#fff" stroke="#aea0d9" stroke-width="2"/>
+    </g>
+    <g font-size="25.5" letter-spacing="-.55">
+      <text x="157" y="58">I have <tspan fill="#5e2bc9" font-weight="800">4 lessons.</tspan></text>
+      <text x="157" y="89">How long at <tspan fill="#5e2bc9" font-weight="800">15 minutes</tspan> each?</text>
+    </g>
+
+    <!-- The model requests a call. The runtime sends the result back. -->
+    <g fill="none" stroke-width="3.5">
+      <g id="call-path" stroke="#7042d9">
+        <path id="outbound" d="M199 203Q300 168 401 203"/>
+        <path d="M391 190L402 203L386 208"/>
+      </g>
+      <g id="result-path" stroke="#128066">
+        <path id="inbound" d="M401 228Q300 263 199 228"/>
+        <path d="M209 241L198 228L214 223"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="23" letter-spacing="-.55">
+      <text id="call-label" x="300" y="167" fill="#5829b8">Call (4, 15)</text>
+      <text id="result-label" x="300" y="282" fill="#09674d">60 minutes</text>
+    </g>
+    <g id="packet" opacity="0">
+      <circle r="12" fill="#fff"/>
+      <circle r="9.5" stroke="#211939" stroke-width="2.5" fill="#ffb63e"/>
+      <circle r="2.8" cx="-3" cy="-3" fill="#fff"/>
+    </g>
+
+    <!-- A small jointed antenna and eyes follow the traveling value. -->
+    <g stroke="#1d1939" stroke-width="3.8">
+      <g id="antenna">
+        <path d="M106 174V143" stroke-width="4.5"/>
+        <circle cx="106" cy="141" r="9" fill="#ffaf3b"/>
+        <circle cx="103" cy="138" r="2.7" fill="white" stroke="none"/>
+      </g>
+      <rect x="34" y="193" width="146" height="45" rx="15" fill="#a98aff"/>
+      <path d="M41 207v10m132-10v10" stroke="#dfd3ff" stroke-width="4"/>
+      <rect x="49" y="162" width="116" height="99" rx="33" fill="#cabadf"/>
+      <rect x="49" y="161" width="116" height="92" rx="32" fill="#fff"/>
+      <rect x="60" y="180" width="94" height="61" rx="25" fill="#1d1939" stroke-width="2.5"/>
+      <path d="M71 199Q75 188 88 188H112" stroke="#423b64" fill="none" stroke-width="4"/>
+      <g id="robot-eyes" fill="#75f5cb" stroke="none">
+        <rect x="80" y="201" width="11" height="19" rx="5.5"/>
+        <rect x="123" y="201" width="11" height="19" rx="5.5"/>
+      </g>
+      <path id="happy-eyes" d="M77 212Q85 194 94 212M120 212Q129 194 137 212" stroke="#75f5cb" stroke-width="5.5" fill="none" opacity="0"/>
+      <path d="M100 219Q107 227 114 219" fill="none" stroke="#75f5cb" stroke-width="3.5"/>
+      <path d="M76 224h7m48 0h7" stroke="#ef9ad5" stroke-width="3"/>
+    </g>
+    <g id="sparkles" stroke="#211939" fill="#ffbc40" stroke-width="2.8">
+      <path d="M159 126Q160 142 174 143Q160 145 159 160Q156 145 143 143Q157 141 159 126Z"/>
+      <path d="M47 149Q48 159 57 160Q48 162 47 172Q45 162 36 160Q45 159 47 149Z"/>
+    </g>
+
+    <!-- The calculator's display and equals key change during the Python step. -->
+    <g stroke="#1d1939" stroke-width="3.7">
+      <rect x="436" y="145" width="115" height="122" rx="20" fill="#31b697"/>
+      <rect x="436" y="139" width="115" height="121" rx="20" fill="#84f0cf"/>
+      <rect x="448" y="150" width="91" height="39" rx="9" fill="#f6fffb" stroke-width="3"/>
+      <text id="display" x="493.5" y="178" font-size="25" text-anchor="middle" font-weight="800" stroke="none">60</text>
+      <g fill="#fff" stroke-width="2.9">
+        <rect x="449" y="199" width="24" height="20" rx="5"/>
+        <rect x="482" y="199" width="24" height="20" rx="5"/>
+        <rect x="449" y="229" width="24" height="20" rx="5"/>
+        <rect x="482" y="229" width="24" height="20" rx="5"/>
+        <rect id="equals-key" x="515" y="199" width="23" height="50" rx="6" fill="#ffb13c"/>
+      </g>
+      <path d="M456 209H466M461 204V214M489 209H499M457 235L465 243M457 243L465 235M489 239H499M494 234H494.1M494 244H494.1M522 220H531M522 228H531" fill="none" stroke-width="2.7"/>
+    </g>
+    <g font-family="Plus Jakarta Sans, Arial, sans-serif" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="-.65">
+      <text x="107" y="304">Model</text>
+      <text x="493" y="304">Python tool</text>
+    </g>
+    <rect x="23" y="328" width="554" height="132" rx="19" fill="#211c42"/>
+    <g fill="#766f95">
+      <rect x="390" y="352" width="34" height="6" rx="3"/>
+      <rect x="432" y="352" width="34" height="6" rx="3"/>
+      <rect x="474" y="352" width="34" height="6" rx="3"/>
+      <rect x="516" y="352" width="34" height="6" rx="3"/>
+      <rect id="step-marker" x="516" y="352" width="34" height="6" rx="3" fill="#94f6d5"/>
+    </g>
+    <g font-size="24" font-weight="550" fill="white" letter-spacing="-.35">
+      <g data-scene="1" opacity="0">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">01  ·  CONTEXT</text>
+        <text x="48" y="403">ADK sends the question, instructions</text>
+        <text x="48" y="434">and chat history to the model.</text>
+      </g>
+      <g data-scene="2" opacity="0">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">02  ·  TOOL CALL</text>
+        <text x="48" y="403">The model asks ADK to run</text>
+        <text x="48" y="434" font-family="ui-monospace, Menlo, monospace" font-weight="700" fill="#ffce78">calculate_study_time(4, 15)</text>
+      </g>
+      <g data-scene="3" opacity="0">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">03  ·  TOOL RESULT</text>
+        <text x="48" y="403">Python multiplies 4 × 15. ADK sends</text>
+        <text x="48" y="434">the result back to the model.</text>
+      </g>
+      <g data-scene="4">
+        <text x="48" y="365" font-size="21" fill="#94f6d5" font-weight="800" letter-spacing="1">04  ·  REPLY</text>
+        <text x="48" y="403">The model uses the result to answer.</text>
+        <text x="48" y="434" fill="#ffce78" font-weight="800">“You’ll need 60 minutes.”</text>
+      </g>
+    </g>
+  </g>
+</svg>
+
+      <figcaption>
+        <div class="demo-controls" role="group" aria-label="Agent animation" hidden>
+          <button type="button" id="demo-play"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 4v16l14-8z" fill="currentColor"/>
+</svg><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 5v14m8-14v14" stroke-width="4"/>
+</svg><span>Play</span></button>
+          <button type="button" id="demo-prev" aria-label="Previous step"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-7-7 7 7-7 7"/>
+</svg></button>
+          <button type="button" id="demo-next" aria-label="Next step"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16m-7-7 7 7-7 7"/>
+</svg></button>
+          <span class="sr-only" aria-live="polite" id="demo-status"></span>
+        </div>
+        <a class="text-link" href="images/agent-components.gif" target="_blank" rel="noopener">Open GIF <svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 18 18 6M7 6h11v11"/>
+</svg></a>
+      </figcaption>
+    </figure>
   </section>
 </main>
 <footer>

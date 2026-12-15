@@ -2,11 +2,13 @@
 
 Turn a Python chatbot into a study planner that remembers earlier messages and calls tools. Follow each step in a trace.
 
-**[Start the workshop](docs/00-setup.md)** · [Compare your results with the screenshots](docs/images/README.md) · [Troubleshooting](docs/troubleshooting.md)
+**[Open the interactive workshop](https://aleimar.github.io/Agentic-AI-101/)** · [Setup on GitHub](docs/00-setup.md) · [Screenshots](docs/images/README.md) · [Troubleshooting](docs/troubleshooting.md)
 
 To read the workshop as a website after cloning, open `docs/index.html` in your browser. Run the Python commands in your own terminal.
 
 ## 🎯 What you are building
+
+[Pause or step through this example](https://aleimar.github.io/Agentic-AI-101/#what-youll-build) to see how a question becomes a Python tool call.
 
 ![A student asks how long four 15-minute lessons take. The model requests calculate_study_time(4, 15), ADK runs Python, and the model uses the result to answer 60 minutes.](docs/images/agent-components.gif)
 

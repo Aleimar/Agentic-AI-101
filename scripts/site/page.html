@@ -24,7 +24,9 @@
   <link rel="stylesheet" href="assets/workshop.css">
   <script defer src="assets/search-index.js"></script>
   <script defer src="assets/workshop.js"></script>
-  {% if home %}<script defer src="assets/agent-demo.js"></script>{% endif %}
+  {% if home %}
+  <script defer src="assets/agent-demo.js"></script>
+  {% endif %}
 </head>
 <body{% if lesson %} data-lesson="{{ page.number }}"{% endif %}>
 <a class="skip" href="#content">Skip to content</a>

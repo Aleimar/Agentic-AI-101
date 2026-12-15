@@ -38,3 +38,25 @@ python scripts/build_site.py --check
 ## Visual assets
 
 All ten instructional screenshots are live application captures. The cover illustration has a separate [artwork record](scripts/site/artwork.md). The locally served DM Sans and Plus Jakarta Sans files include their licenses in `docs/assets/fonts/`.
+
+### Refresh the agent animation
+
+The [interactive example](https://aleimar.github.io/Agentic-AI-101/#what-youll-build) and the [README GIF](docs/images/agent-components.gif) share the [drawing and captions](docs/images/agent-components.svg) and [animation code](docs/assets/agent-demo.js). The website starts paused when the browser requests reduced motion. Students can use the arrows to read one step at a time.
+
+Only maintainers who edit the animation need to export the GIF. The following commands use Node.js, npm and FFmpeg on macOS or Linux. They install the renderer in a temporary directory outside the workshop. Run them at the repository root with the workshop environment active.
+
+```bash
+(
+  set -e
+  tools_dir="$(mktemp -d)"
+  trap 'rm -rf "$tools_dir"' EXIT
+  npm install --prefix "$tools_dir" --no-save playwright-core@1.66.0
+  export PLAYWRIGHT_BROWSERS_PATH="$tools_dir/browsers"
+  "$tools_dir/node_modules/.bin/playwright-core" install --only-shell chromium
+  NODE_PATH="$tools_dir/node_modules" node scripts/site/render-gif.cjs
+)
+python scripts/build_site.py
+python scripts/build_site.py --check
+```
+
+Review all four steps and include the SVG, GIF, animation script and rebuilt `docs/index.html` together when publishing.
